@@ -3254,7 +3254,8 @@ document.querySelectorAll('[data-abrir]').forEach(b=>{if(b.tagName==='A')return;
   try{const r=await fetch('/abrir/'+encodeURIComponent(cod));b.textContent=r.ok?'abrindo…':'não achei'}
   catch(e){b.textContent='use o Abrir_Catalogo.bat'}
   volta();
-}));
+  });
+});
 if(location.protocol==='file:' && document.querySelector('button[data-abrir]')){const a=document.getElementById('aviso-file');if(a)a.style.display='block';}
 </script>
 </body></html>
