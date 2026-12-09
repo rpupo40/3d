@@ -3243,7 +3243,7 @@ document.querySelectorAll('[data-copiar]').forEach(b=>{const rot=b.dataset.rotul
     ()=>{b.textContent='copiado!';setTimeout(()=>b.textContent=rot,1200)},
     ()=>{b.textContent='copie do cartão';setTimeout(()=>b.textContent=rot,1500)});
 })});
-document.querySelectorAll('[data-abrir]').forEach(b=>b.addEventListener('click',async ev=>{
+document.querySelectorAll('[data-abrir]').forEach(b=>{if(b.tagName==='A')return;b.addEventListener('click',async ev=>{
   ev.preventDefault();
   const cod=b.dataset.abrir, cam=b.dataset.caminho, rot=b.dataset.rotulo||'abrir pasta';
   const volta=()=>setTimeout(()=>{b.textContent=rot},1800);
@@ -3255,6 +3255,6 @@ document.querySelectorAll('[data-abrir]').forEach(b=>b.addEventListener('click',
   catch(e){b.textContent='use o Abrir_Catalogo.bat'}
   volta();
 }));
-if(location.protocol==='file:'){const a=document.getElementById('aviso-file');if(a)a.style.display='block';}
+if(location.protocol==='file:' && document.querySelector('button[data-abrir]')){const a=document.getElementById('aviso-file');if(a)a.style.display='block';}
 </script>
 </body></html>
